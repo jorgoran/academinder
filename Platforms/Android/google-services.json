@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "537948852858",
+    "project_id": "academinder",
+    "storage_bucket": "academinder.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:537948852858:android:596a66438a8895d54ae1c3",
+        "android_client_info": {
+          "package_name": "com.tijamm.academinder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjbG_SroFVrrN0jFISkKaPCeOMyRpI5zk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

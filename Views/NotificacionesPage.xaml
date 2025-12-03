@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:academinder.ViewModels"
+             x:Class="academinder.Views.NotificacionesPage"
+             BackgroundColor="{StaticResource AppBackground}" 
+             Title="Universidad">
+
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource BrandBlue}" HeightRequest="60" Padding="0,0,0,10">
+            <Grid ColumnDefinitions="*, *" VerticalOptions="End">
+                <Label Text="Novedades" 
+                       TextColor="White" FontAttributes="Bold" 
+                       HorizontalOptions="Center" Opacity="0.6"/>
+                <Label Grid.Column="1" Text="Mis Recordatorios" 
+                       TextColor="White" FontAttributes="Bold" 
+                       HorizontalOptions="Center"/>
+                <BoxView Grid.Column="1" Color="White" HeightRequest="3" VerticalOptions="End" Margin="20,0"/>
+            </Grid>
+        </Grid>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding ListaNotificaciones}"
+                        Margin="15,20,15,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            BackgroundColor="{StaticResource CardWhite}"
+                            Padding="15">
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource ShadowColor}" Offset="0,2" Radius="5" Opacity="0.5"/>
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="50, *" ColumnSpacing="15">
+                            <Frame Grid.Column="0" 
+                                   HeightRequest="50" WidthRequest="50" 
+                                   CornerRadius="25" 
+                                   Padding="0" IsClippedToBounds="True"
+                                   BackgroundColor="{StaticResource AppBackground}"
+                                   BorderColor="Transparent">
+                                <Image Source="dotnet_bot.png" Aspect="AspectFill"/>
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="5">
+                                <Label Text="{Binding Titulo}" 
+                                       TextColor="{StaticResource TextPrimary}" 
+                                       FontAttributes="Bold" FontSize="15"/>
+
+                                <Label Text="{Binding Mensaje}" 
+                                       TextColor="{StaticResource TextSecondary}" 
+                                       FontSize="13" MaxLines="3" LineBreakMode="TailTruncation"/>
+
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,5,0,0">
+                                    <Label Text="{Binding FechaRelativa}" 
+                                           TextColor="{Binding ColorFecha}" 
+                                           FontSize="12"/>
+
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding FechaVencimiento, StringFormat='{0:dd de MMMM}'}" 
+                                           TextColor="{StaticResource TextPlaceholder}" 
+                                           FontSize="12"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

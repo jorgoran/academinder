@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="academinder.Views.LoginPage"
+             BackgroundColor="{StaticResource MetaBackground}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*, Auto">
+        <VerticalStackLayout Grid.Row="0" Spacing="15" VerticalOptions="Center" Padding="30">
+            <Image Source="unnamed.png" HeightRequest="80" WidthRequest="80" 
+                   HorizontalOptions="Center" Margin="0,0,0,30"/>
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1" BackgroundColor="{StaticResource MetaBackground}"
+                    HeightRequest="55" Padding="15,0">
+                <Entry Text="{Binding Usuario}" Placeholder="Móvil o correo electrónico"
+                       PlaceholderColor="{StaticResource TextSub}" TextColor="{StaticResource TextMain}"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1" BackgroundColor="{StaticResource MetaBackground}"
+                    HeightRequest="55" Padding="15,0">
+                <Entry Text="{Binding Password}" IsPassword="True" Placeholder="Contraseña"
+                       PlaceholderColor="{StaticResource TextSub}" TextColor="{StaticResource TextMain}"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <Button Text="Iniciar sesión" Command="{Binding LoginCommand}"
+                    BackgroundColor="{StaticResource MetaBlue}" TextColor="White"
+                    FontAttributes="Bold" FontSize="16" CornerRadius="25" 
+                    HeightRequest="50" Margin="0,10,0,0"/>
+
+            <Label Text="¿Has olvidado la contraseña?" TextColor="{StaticResource TextMain}"
+                   HorizontalOptions="Center" FontAttributes="Bold" FontSize="14" Margin="0,10,0,0"/>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="20" Padding="30,0,30,30">
+            <Button Text="Crear cuenta nueva" BackgroundColor="Transparent"
+                    TextColor="{StaticResource MetaBlue}" BorderColor="{StaticResource MetaBlue}"
+                    BorderWidth="1" FontAttributes="Bold" FontSize="15"
+                    CornerRadius="25" HeightRequest="45"/>
+
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="5">
+                <Label Text="Meta" TextColor="{StaticResource TextSub}" FontSize="12" VerticalOptions="Center"/>
+            </StackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
